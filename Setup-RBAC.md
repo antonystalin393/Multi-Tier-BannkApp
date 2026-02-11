@@ -8,7 +8,7 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: jenkins
-  namespace: webapps
+  namespace: dsbankapp-dev
 ```
 
 ### Create Role 
@@ -18,8 +18,8 @@ metadata:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
-  name: app-role
-  namespace: webapps
+  name: dsbankapp-dev-role
+  namespace: dsbankapp-dev
 rules:
   - apiGroups:
         - ""
@@ -62,14 +62,14 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
-  name: app-rolebinding
-  namespace: webapps 
+  name: dsbankapp-dev-rolebinding
+  namespace: dsbankapp-dev 
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
-  name: app-role 
+  name: dsbankapp-dev-role 
 subjects:
-- namespace: webapps 
+- namespace: dsbankapp-dev 
   kind: ServiceAccount
   name: jenkins 
 ```
@@ -93,7 +93,7 @@ metadata:
 subjects:
 - kind: ServiceAccount
   name: jenkins
-  namespace: webapps
+  namespace: dsbankapp-dev
 roleRef:
   kind: ClusterRole
   name: jenkins-cluster-role
